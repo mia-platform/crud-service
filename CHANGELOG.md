@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fixed
 
 - updated the npm bundled in the Docker image to `v11.21.3` to fix vulnerabilities of `undici` and `brace-expansion`
+- Docker image base moved from Debian 12 (bookworm) to Debian 13 (trixie), `node:26.13.1-trixie-slim`, to close OS vulnerabilities without a fix on bookworm (among them CVE-2023-45853 on zlib)
 
 ## 7.4.0 - 2026-11-17
 
