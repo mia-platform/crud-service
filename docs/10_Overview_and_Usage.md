@@ -765,6 +765,14 @@ You can use more MongoDB filters in query **_q**. Here is the complete list:
 - `$elemMatch` and `$options`
 - `$text`
 
+:::note
+On array fields, comparison operators (such as `$gt` and `$lt`) are evaluated against each element independently, so a range filter like `{"tagIds": {"$gt": 1, "$lt": 5}}` can be satisfied by two different elements. To require a single element to match all conditions, use `$elemMatch`: `{"tagIds": {"$elemMatch": {"$gt": 1, "$lt": 5}}}`.
+:::
+
+:::caution
+Values used to filter array fields are not cast to the type of the array items: on arrays of `ObjectId` or `Date`, the provided values are compared as strings. As a consequence, a filter like `{"tagObjectIds": {"$ne": "<hex id>"}}` matches every document, while a filter like `{"tagObjectIds": "<hex id>"}` matches none.
+:::
+
 Aggregate cannot be used. To use aggregate please see [Mia-Platform MongoDB Reader Service](https://docs.mia-platform.eu/docs/runtime_suite/mongodb-reader/configuration).
 
 :::note
