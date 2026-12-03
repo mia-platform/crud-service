@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Changed
+
+- support `$ne` operator on fields with nullable array type (e.g. `["array", "null"]`)
+
 ### Fixed
 
 - updated the npm bundled in the Docker image to `v11.21.3` to fix vulnerabilities of `undici` and `brace-expansion`
