@@ -181,6 +181,34 @@ test('queryParser utils', t => {
         'environments.dashboards.id': 'string',
       })
     })
+
+    t.test('nullable types in nested properties', t => {
+      const result = getFieldDefinition({
+        schema: {
+          type: 'object',
+          properties: {
+            metadata: {
+              type: 'object',
+              properties: {
+                tags: { type: ['array', 'null'], items: { type: 'string' } },
+                label: { type: ['string', 'null'] },
+                publishedAt: { type: ['string', 'null'], format: 'date-time' },
+                details: { type: ['object', 'null'], properties: { size: { type: 'number' } } },
+              },
+            },
+          },
+        },
+      })
+      t.assert.deepStrictEqual(result, {
+        'metadata': 'RawObject',
+        'metadata.tags': 'Array',
+        'metadata.tags.__items': 'string',
+        'metadata.label': 'string',
+        'metadata.publishedAt': 'Date',
+        'metadata.details': 'RawObject',
+        'metadata.details.size': 'number',
+      })
+    })
   })
 })
 
