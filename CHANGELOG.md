@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## 7.5.0 - 2026-12-03
+
 ### Changed
 
 - support `$ne` operator on fields with nullable array type (e.g. `["array", "null"]`)
