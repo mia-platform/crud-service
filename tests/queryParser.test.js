@@ -342,6 +342,28 @@ test('queryParser', t => {
       ])
       .concat([
         {
+          name: '$ne - Array string',
+          query: { tags: { $ne: 'tag1' } },
+          expected: { tags: { $ne: 'tag1' } },
+        },
+        {
+          name: '$ne null - Array string',
+          query: { tags: { $ne: null } },
+          expected: { tags: { $ne: null } },
+        },
+        {
+          name: '$gt - Array number',
+          query: { tagIds: { $gt: 1 } },
+          expected: { tagIds: { $gt: 1 } },
+        },
+        {
+          name: '$regex - Array string',
+          query: { tags: { $regex: '^tag', $options: 'i' } },
+          expected: { tags: { $regex: '^tag', $options: 'i' } },
+        },
+      ])
+      .concat([
+        {
           name: '$and - string should not casted as string',
           query: { $and: [{ name: 'foo' }] },
           expected: { $and: [{ name: 'foo' }] },
@@ -433,6 +455,62 @@ test('queryParser', t => {
           t.assert.deepStrictEqual(testDef.query, testDef.expected)
         })
       }
+    })
+  })
+
+  t.test('parseAndCast - nullable types in nested properties', t => {
+    const nullableQueryParser = new QueryParser({
+      schema: {
+        type: 'object',
+        properties: {
+          metadata: {
+            type: 'object',
+            properties: {
+              tags: { type: ['array', 'null'], items: { type: 'string' } },
+              label: { type: ['string', 'null'] },
+              publishedAt: { type: ['string', 'null'], format: 'date-time' },
+            },
+          },
+        },
+      },
+    })
+
+    const tests = [
+      {
+        name: '$ne null - nullable Array',
+        query: { 'metadata.tags': { $ne: null } },
+        expected: { 'metadata.tags': { $ne: null } },
+      },
+      {
+        name: '$eq null - nullable Array',
+        query: { 'metadata.tags': { $eq: null } },
+        expected: { 'metadata.tags': { $eq: null } },
+      },
+      {
+        name: '$in - nullable Array',
+        query: { 'metadata.tags': { $in: ['tag1'] } },
+        expected: { 'metadata.tags': { $in: ['tag1'] } },
+      },
+      {
+        name: '$ne null - nullable string',
+        query: { 'metadata.label': { $ne: null } },
+        expected: { 'metadata.label': { $ne: null } },
+      },
+      {
+        name: '$gt - nullable Date is casted',
+        query: { 'metadata.publishedAt': { $gt: nowString } },
+        expected: { 'metadata.publishedAt': { $gt: nowDate } },
+      },
+    ]
+
+    t.plan(tests.length)
+
+    tests.forEach((testDef) => {
+      t.test(testDef.name, t => {
+        t.plan(1)
+        nullableQueryParser.parseAndCast(testDef.query)
+        t.assert.deepStrictEqual(testDef.query, testDef.expected)
+      })
     })
   })
 
