@@ -7,14 +7,20 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Fixed
+
+- GeoJSON Points stored in fields not declared as `GeoPoint` (e.g. `RawObject`) are returned as they are, like in v7.0.2 and earlier. Since v7.0.3 every GeoJSON Point found in the documents was returned as an array of coordinates, regardless of the field type, making `RawObject` responses not compliant with their schema. The fields declared as `GeoPoint`, including the arrays of `GeoPoint` and the documents returned by `PATCH` on writable views, are still returned as an array of coordinates
+
+## 7.5.0 - 2026-12-03
+
 ### Changed
 
 - support `$ne` operator on fields with nullable array type (e.g. `["array", "null"]`)
 
 ### Fixed
 
-- GeoJSON Points stored in fields not declared as `GeoPoint` (e.g. `RawObject`) are returned as they are, like in v7.0.2 and earlier. Since v7.0.3 every GeoJSON Point found in the documents was returned as an array of coordinates, regardless of the field type, making `RawObject` responses not compliant with their schema. The fields declared as `GeoPoint`, including the arrays of `GeoPoint` and the documents returned by `PATCH` on writable views, are still returned as an array of coordinates
 - updated the npm bundled in the Docker image to `v11.21.3` to fix vulnerabilities of `undici` and `brace-expansion`
+- Docker image base moved from Debian 12 (bookworm) to Debian 13 (trixie), `node:26.13.1-trixie-slim`, to close OS vulnerabilities without a fix on bookworm (among them CVE-2023-45853 on zlib)
 
 ## 7.4.0 - 2026-11-17
 
