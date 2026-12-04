@@ -36,31 +36,20 @@ const parseNdjson = payload => payload.split('\n')
 test('HTTP GeoJSON Point casting', async t => {
   const testCases = [
     {
-      name: 'by default every GeoJSON Point is cast to its coordinates',
+      name: 'only the fields declared as GeoPoint are cast to their coordinates',
       additionalEnvVariables: {},
-      expectedRawLocation: RAW_POINT.coordinates,
     },
     {
-      name: 'with CAST_ONLY_DECLARED_GEOPOINT_FIELDS only GeoPoint fields are cast',
-      additionalEnvVariables: { CAST_ONLY_DECLARED_GEOPOINT_FIELDS: true },
-      expectedRawLocation: RAW_POINT,
+      name: 'with a schema collection definition',
+      additionalEnvVariables: { COLLECTION_DEFINITION_FOLDER: join(__dirname, 'newCollectionDefinitions') },
     },
     {
-      name: 'with CAST_ONLY_DECLARED_GEOPOINT_FIELDS and a schema collection definition',
-      additionalEnvVariables: {
-        CAST_ONLY_DECLARED_GEOPOINT_FIELDS: true,
-        COLLECTION_DEFINITION_FOLDER: join(__dirname, 'newCollectionDefinitions'),
-      },
-      expectedRawLocation: RAW_POINT,
-    },
-    {
-      name: 'with CAST_ONLY_DECLARED_GEOPOINT_FIELDS and ENABLE_STRICT_OUTPUT_VALIDATION',
-      additionalEnvVariables: { CAST_ONLY_DECLARED_GEOPOINT_FIELDS: true, ENABLE_STRICT_OUTPUT_VALIDATION: true },
-      expectedRawLocation: RAW_POINT,
+      name: 'with ENABLE_STRICT_OUTPUT_VALIDATION',
+      additionalEnvVariables: { ENABLE_STRICT_OUTPUT_VALIDATION: true },
     },
   ]
 
-  for (const { name, additionalEnvVariables, expectedRawLocation } of testCases) {
+  for (const { name, additionalEnvVariables } of testCases) {
     await t.test(name, async t => {
       const { fastify } = await setUpTest(
         t, [DOC_WITH_RAW_POINT], undefined, false, false, 'swagger', additionalEnvVariables
@@ -78,7 +67,7 @@ test('HTTP GeoJSON Point casting', async t => {
 
         const document = getDocument(response)
         t.assert.deepStrictEqual(document.position, DOC.position.coordinates, `${url} GeoPoint field`)
-        t.assert.deepStrictEqual(document.additionalInfo.location, expectedRawLocation, `${url} RawObject field`)
+        t.assert.deepStrictEqual(document.additionalInfo.location, RAW_POINT, `${url} RawObject field`)
         t.assert.strictEqual(document._id, ID, `${url} ObjectId`)
         t.assert.strictEqual(document.publishDate, DOC.publishDate.toISOString(), `${url} Date`)
       }
@@ -99,14 +88,13 @@ const PLACE = {
   branches: [{ position: point(5, 6), positions: [point(7, 8), point(9, 10)], location: point(11, 12) }],
 }
 
-test('HTTP GeoJSON Point casting with CAST_ONLY_DECLARED_GEOPOINT_FIELDS', async t => {
+test('HTTP GeoJSON Point casting on nested fields and writable views', async t => {
   if (process.env.MONGO_VERSION <= '4.4') {
     t.skip('Writable views not supported on Mongo version <= 4.4')
     return
   }
 
   const { fastify, database } = await setUpTest(t, [PLACE], 'places', false, false, 'swagger', {
-    CAST_ONLY_DECLARED_GEOPOINT_FIELDS: true,
     COLLECTION_DEFINITION_FOLDER: join(GEO_POINT_CAST_FOLDER, 'collections'),
     VIEWS_DEFINITION_FOLDER: join(GEO_POINT_CAST_FOLDER, 'views'),
   })

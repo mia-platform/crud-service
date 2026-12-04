@@ -185,7 +185,6 @@ async function setupCruds(fastify) {
     VIEWS_DEFINITION_FOLDER,
     HELPERS_PREFIX,
     ENABLE_STRICT_OUTPUT_VALIDATION,
-    CAST_ONLY_DECLARED_GEOPOINT_FIELDS,
   } = fastify.config
 
   fastify.decorate('validateOutput', ENABLE_STRICT_OUTPUT_VALIDATION)
@@ -209,7 +208,7 @@ async function setupCruds(fastify) {
   }
 
   if (collections.length > 0) {
-    addSerializerCompiler(fastify, ajvSerializer, ENABLE_STRICT_OUTPUT_VALIDATION, CAST_ONLY_DECLARED_GEOPOINT_FIELDS)
+    addSerializerCompiler(fastify, ajvSerializer, ENABLE_STRICT_OUTPUT_VALIDATION)
 
     await fastify.register(registerDatabase)
     await fastify.register(fp(loadModels))

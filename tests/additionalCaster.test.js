@@ -48,6 +48,7 @@ test('AdditionalCaster', test => {
       },
       {
         name: 'should cast GeoPoint fields',
+        geoPointPaths: new Set(['position']),
         document: {
           _id: new ObjectId('111111111111111111111111'),
           name: 'Node cookbook',
@@ -66,6 +67,7 @@ test('AdditionalCaster', test => {
       },
       {
         name: 'should work on nested documents',
+        geoPointPaths: new Set(['positions.__items', 'library.coordinates']),
         document: {
           _id: new ObjectId('111111111111111111111111'),
           name: 'Cracking the code interview',
@@ -114,9 +116,9 @@ test('AdditionalCaster', test => {
       },
     ]
 
-    for (const { name, document, expectedResult } of testCases) {
+    for (const { name, geoPointPaths, document, expectedResult } of testCases) {
       t.test(name, async test => {
-        const result = castItem(document)
+        const result = castItem(document, geoPointPaths)
         test.assert.deepStrictEqual(result, expectedResult)
       })
     }
@@ -147,6 +149,7 @@ test('AdditionalCaster', test => {
       },
       {
         name: 'should cast GeoPoint fields',
+        geoPointPaths: new Set(['position']),
         document: {
           _id: new ObjectId('111111111111111111111111'),
           name: 'Node cookbook',
@@ -165,9 +168,9 @@ test('AdditionalCaster', test => {
       },
     ]
 
-    for (const { name, document, expectedResult } of testCases) {
+    for (const { name, geoPointPaths, document, expectedResult } of testCases) {
       t.test(name, test => {
-        const result = castItem(document)
+        const result = castItem(document, geoPointPaths)
         test.assert.deepStrictEqual(result, expectedResult)
       })
     }
@@ -204,7 +207,7 @@ test('castItem with declared GeoPoint paths', async t => {
     { position: [1, 2], rawLocation: point(3, 4) },
   ], 'works on a list of documents')
 
-  t.assert.deepStrictEqual(castItem({ rawLocation: point(1, 2) }), { rawLocation: [1, 2] }, 'without paths every Point is cast')
+  t.assert.deepStrictEqual(castItem({ rawLocation: point(1, 2) }), { rawLocation: point(1, 2) }, 'without declared paths no Point is cast')
 })
 
 test('getGeoPointPaths', async t => {
