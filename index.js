@@ -60,6 +60,7 @@ function decorateCrud(fastify, model, modelName) {
   fastify.decorate('jsonSchemaGenerator', model.jsonSchemaGenerator)
   fastify.decorate('jsonSchemaGeneratorWithNested', model.jsonSchemaGenerator)
   fastify.decorate('modelName', modelName)
+  fastify.decorate('geoPointPaths', model.geoPointPaths)
   addModelNameHook(fastify, modelName)
 }
 
