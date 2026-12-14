@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## 7.5.1 - 2026-12-14
+
 ### Fixed
 
 - Docker image: `/home/node` is now readable by any user, so the service starts again when run with an arbitrary uid (e.g. a Kubernetes `runAsUser`)
