@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 - GeoJSON Points stored in fields not declared as `GeoPoint` (e.g. `RawObject`) are returned as they are, like in v7.0.2 and earlier. Since v7.0.3 every GeoJSON Point found in the documents was returned as an array of coordinates, regardless of the field type, making `RawObject` responses not compliant with their schema. The fields declared as `GeoPoint`, including the arrays of `GeoPoint` and the documents returned by `PATCH` on writable views, are still returned as an array of coordinates
 
+## 7.5.1 - 2026-12-14
+
+### Fixed
+
+- Docker image: `/home/node` is now readable by any user, so the service starts again when run with an arbitrary uid (e.g. a Kubernetes `runAsUser`)
+
 ## 7.5.0 - 2026-12-03
 
 ### Changed
