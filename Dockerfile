@@ -66,6 +66,9 @@ ENV ENABLE_TRACING=false
 
 EXPOSE ${HTTP_PORT}
 
+# the trixie image creates /home/node with mode 700: open it so that the service can run with an arbitrary uid
+RUN chmod 755 /home/node
+
 WORKDIR /home/node/app
 
 COPY --from=build /build-dir ./
