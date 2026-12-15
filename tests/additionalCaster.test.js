@@ -236,6 +236,29 @@ test('getGeoPointPaths', async t => {
       },
     },
   }), new Set(['position', 'positions.__items', 'library.position', 'library.positions.__items', 'branches.position', 'branches.positions.__items']), 'schema definition with arrays of GeoPoint')
+
+  const nullableGeoPointArraySchema = { type: ['array', 'null'], items: geoPointSchema }
+
+  t.assert.deepStrictEqual(getGeoPointPaths({
+    fields: [
+      { name: 'library', type: 'RawObject', required: false, schema: { properties: { positions: nullableGeoPointArraySchema } } },
+      { name: 'branches', type: 'Array', required: false, items: { type: 'RawObject', schema: { properties: { positions: nullableGeoPointArraySchema } } } },
+    ],
+  }), new Set(['library.positions.__items', 'branches.positions.__items']), 'fields definition with nullable arrays of GeoPoint')
+
+  t.assert.deepStrictEqual(getGeoPointPaths({
+    schema: {
+      type: 'object',
+      properties: {
+        positions: nullableGeoPointArraySchema,
+        library: { type: ['object', 'null'], properties: { position: geoPointSchema, positions: nullableGeoPointArraySchema } },
+        branches: {
+          type: ['array', 'null'],
+          items: { type: ['object', 'null'], properties: { position: geoPointSchema, positions: nullableGeoPointArraySchema } },
+        },
+      },
+    },
+  }), new Set(['positions.__items', 'library.position', 'library.positions.__items', 'branches.position', 'branches.positions.__items']), 'schema definition with nullable types')
 })
 
 test('castCollectionId', async t => {
