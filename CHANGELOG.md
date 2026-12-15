@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Security
+
+- updated `mongodb` to `v7.10.0` to fix [GHSA-qmhq-mh7j-xr7c](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c) and [GHSA-c5cf-gf4q-92vj](https://github.com/advisories/GHSA-c5cf-gf4q-92vj)
+
+### Dependencies
+
+- updated `mongodb-client-encryption` to `v7.2.2` and `@fastify/mongodb` to `v10.0.2`, required by `mongodb` v7
+
 ## 7.5.2 - 2026-12-15
 
 ### Fixed
