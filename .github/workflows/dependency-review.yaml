@@ -20,7 +20,7 @@ jobs:
       with:
         show-progress: false
     - name: Dependency Review
-      uses: actions/dependency-review-action@56339e523c0409420f6c2c9a2f4292bbb3c07dd3 # v4.8.0
+      uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
       with:
         fail-on-scopes: runtime,unknown
         comment-summary-in-pr: on-failure
